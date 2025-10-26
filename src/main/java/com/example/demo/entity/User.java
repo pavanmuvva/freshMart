@@ -30,8 +30,8 @@ public class User {
     // new fields from JSON payload
     private String name;
 
-//    @Column(length = 15, nullable = true)
-//    private String phone;
+    @Column(length = 15, nullable = true)
+    private String phone;
 
     private String pincode;
     private String locality;
@@ -77,8 +77,8 @@ public class User {
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
-//    public String getPhone() { return phone; }
-//    public void setPhone(String phone) { this.phone = phone; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 
     public String getPincode() { return pincode; }
     public void setPincode(String pincode) { this.pincode = pincode; }
