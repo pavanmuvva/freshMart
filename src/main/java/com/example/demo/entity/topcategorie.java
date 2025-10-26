@@ -7,7 +7,7 @@ import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "top_categories", uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
-public class TopCategory {
+public class topcategorie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -23,9 +23,9 @@ public class TopCategory {
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt = OffsetDateTime.now();
 
-    public TopCategory() {}
+    public topcategorie() {}
 
-    public TopCategory(Long id, String name, String image) {
+    public topcategorie(Long id, String name, String image) {
         this.id = id;
         this.name = name;
         this.image = image;

@@ -3,7 +3,7 @@ package com.example.demo.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public class TopCategoryDto {
+public class topcategorieDto {
     public Long id;
 
     @NotBlank

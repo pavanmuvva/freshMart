@@ -3,9 +3,6 @@ package com.example.demo.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-/**
- * Simple shape used for the grouped/list endpoints: { id, title, price }
- */
 @Data
 @AllArgsConstructor
 public class ProductSimpleDTO {
@@ -16,9 +13,5 @@ public class ProductSimpleDTO {
     private Boolean isFeatured;
     private Boolean active;
     private int percentage;
-
+    private boolean outOfStock; // Added outOfStock flag
 }
-
-
-
-

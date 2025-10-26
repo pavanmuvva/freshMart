@@ -2,14 +2,20 @@ package com.example.demo.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class UserProductDetailMapping {
     @Id
     private Long id;
-    private String user_id;
-    private String product_id;
+    private String userid;
+    private String productid;
     private String quantity;
 }

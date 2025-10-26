@@ -10,7 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class OfferProductItem {
+public class ProductItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -23,14 +23,12 @@ public class OfferProductItem {
 
     private Double price = 0.0;
 
-    @Column(name = "offer")
     private Boolean offer = false;
-
     private Boolean active = true;
-
     private int percentage;
+    private Integer quantity = 0; // Added quantity
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
-    private OfferCategory category;
+    private Category category;
 }

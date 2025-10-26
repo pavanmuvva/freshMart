@@ -87,7 +87,7 @@ public class AuthController {
     @PostMapping("/users")
     public ResponseEntity<UserDto> createUser(@RequestBody UserDto dto) {
         // require at least phone or email/mobile (support both old and new payloads)
-        boolean noContactProvided = (dto.getMobile() == null || dto.getMobile().isEmpty())
+        boolean noContactProvided = (dto.getAlternatePhone() == null || dto.getAlternatePhone().isEmpty())
                 && (dto.getMobile() == null || dto.getMobile().isEmpty())
                 && (dto.getEmail() == null || dto.getEmail().isEmpty());
         if (noContactProvided) {

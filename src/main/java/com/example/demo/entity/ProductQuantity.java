@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class ProductQuantity {
-    private String product_id;
-    private String quantity;
+    private Long productId;
+    private int quantity;
 }

@@ -3,10 +3,10 @@ package com.example.demo.service;
 import com.example.demo.dto.CartItemDto;
 import com.example.demo.dto.UpdateCartRequest;
 import com.example.demo.entity.CartItem;
-import com.example.demo.entity.OfferProductItem;
+import com.example.demo.entity.ProductItem;
 import com.example.demo.exceptions.ResourceNotFoundException;
 import com.example.demo.repository.CartItemRepository;
-import com.example.demo.repository.OfferProductItemRepository;
+import com.example.demo.repository.ProductItemRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,9 +17,9 @@ import java.util.stream.Collectors;
 public class CartService {
 
     private final CartItemRepository cartRepo;
-    private final OfferProductItemRepository productRepo;
+    private final ProductItemRepository productRepo;
 
-    public CartService(CartItemRepository cartRepo, OfferProductItemRepository productRepo) {
+    public CartService(CartItemRepository cartRepo, ProductItemRepository productRepo) {
         this.cartRepo = cartRepo;
         this.productRepo = productRepo;
     }
@@ -49,7 +49,7 @@ public class CartService {
      */
     @Transactional
     public CartItemDto addToCart(CartItemDto req) {
-        OfferProductItem product = productRepo.findById(req.getProductId())
+        ProductItem product = productRepo.findById(req.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + req.getProductId()));
 
         CartItem existing = cartRepo.findByUserIdAndProductIdAndActiveTrue(req.getUserId(), req.getProductId())
@@ -92,7 +92,7 @@ public class CartService {
         if (req.getQuantity() != null) {
             ci.setQuantity(req.getQuantity());
         }
-        OfferProductItem product = productRepo.findById(ci.getProductId())
+        ProductItem product = productRepo.findById(ci.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + ci.getProductId()));
         ci.setUnitPrice(product.getPrice() == null ? 0.0 : product.getPrice());
 
@@ -126,7 +126,7 @@ public class CartService {
         int newQty = (ci.getQuantity() == null ? 0 : ci.getQuantity()) + 1;
         ci.setQuantity(newQty);
 
-        OfferProductItem product = productRepo.findById(ci.getProductId())
+        ProductItem product = productRepo.findById(ci.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + ci.getProductId()));
         ci.setUnitPrice(product.getPrice() == null ? 0.0 : product.getPrice());
 
@@ -146,7 +146,7 @@ public class CartService {
 
         ci.setQuantity(newQty);
 
-        OfferProductItem product = productRepo.findById(ci.getProductId())
+        ProductItem product = productRepo.findById(ci.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + ci.getProductId()));
         ci.setUnitPrice(product.getPrice() == null ? 0.0 : product.getPrice());
 
